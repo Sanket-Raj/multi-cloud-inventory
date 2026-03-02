@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.terraform/
+terraform.tfstate*
+*.log
+reports/
+*.json
+.env
+credentials.json
+*.secret

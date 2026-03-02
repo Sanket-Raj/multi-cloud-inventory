@@ -1,0 +1,55 @@
+# Compliance rules
+rules:
+  - id: AWS-S3-001
+    name: "S3 Bucket Public Access Blocked"
+    description: "S3 buckets should block public access"
+    resource_type: "storage"
+    cloud_provider: "aws"
+    severity: "HIGH"
+    condition: "configuration.public_access_blocked == True"
+    remediation: "Enable 'Block all public access' on the bucket"
+
+  - id: AWS-S3-002
+    name: "S3 Bucket Encryption Enabled"
+    description: "S3 buckets should have default encryption enabled"
+    resource_type: "storage"
+    cloud_provider: "aws"
+    severity: "MEDIUM"
+    condition: "configuration.encryption_enabled == True"
+    remediation: "Enable default encryption (AES-256 or KMS)"
+
+  - id: AWS-EC2-001
+    name: "EC2 Instance Not Publicly Accessible"
+    description: "EC2 instances should not have public IPs unless required"
+    resource_type: "vm"
+    cloud_provider: "aws"
+    severity: "HIGH"
+    condition: "configuration.public_ip is None"
+    remediation: "Remove public IP or place instance in private subnet"
+
+  - id: GCP-STORAGE-001
+    name: "GCS Bucket Not Publicly Readable"
+    description: "GCS buckets should not be public"
+    resource_type: "storage"
+    cloud_provider: "gcp"
+    severity: "HIGH"
+    condition: "configuration.public_read == False"
+    remediation: "Remove allUsers from bucket IAM"
+
+  - id: GCP-STORAGE-002
+    name: "GCS Bucket Encryption Enabled"
+    description: "GCS buckets should have encryption enabled"
+    resource_type: "storage"
+    cloud_provider: "gcp"
+    severity: "MEDIUM"
+    condition: "configuration.encryption_enabled == True"
+    remediation: "Enable default encryption on bucket"
+
+  - id: AZURE-STORAGE-001
+    name: "Azure Storage Account Public Access Blocked"
+    description: "Storage accounts should block public access"
+    resource_type: "storage"
+    cloud_provider: "azure"
+    severity: "HIGH"
+    condition: "configuration.public_access == False"
+    remediation: "Set default action to Deny in network rules"

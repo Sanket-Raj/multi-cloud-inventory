@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inventory-config
+  namespace: multi-cloud-inventory
+data:
+  config.yaml: |
+    # (paste your config.yaml content here)
+  rules.yaml: |
+    # (paste your rules.yaml content here)

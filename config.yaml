@@ -1,0 +1,34 @@
+clouds:
+  aws:
+    accounts:
+      - "123456789012"
+      - "210987654321"
+    regions:
+      - "us-east-1"
+      - "us-west-2"
+    role_name: "MultiCloudInventoryRole"  # optional, if not set uses default credentials
+
+  gcp:
+    projects:
+      - "my-gcp-project-1"
+      - "my-gcp-project-2"
+    credentials_path: "/path/to/gcp-sa.json"  # optional, uses ADC if not set
+
+  azure:
+    subscriptions:
+      - "sub1-uuid"
+      - "sub2-uuid"
+
+compliance:
+  rules_path: "/app/src/compliance/rules.yaml"
+
+reporters:
+  json:
+    output_path: "/app/reports/report.json"
+  slack:
+    webhook_url: "https://hooks.slack.com/services/xxx/yyy/zzz"  # or via env var
+    channel: "#cloud-alerts"
+
+metrics:
+  enabled: true
+  port: 8000
